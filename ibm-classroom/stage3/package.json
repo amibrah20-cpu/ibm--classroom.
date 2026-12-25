@@ -1,0 +1,14 @@
+{
+  "name": "ibm-classroom-livekit-token-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node token-server.js", "dev": "node --watch token-server.js" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "livekit-server-sdk": "^2.9.6"
+  }
+}
