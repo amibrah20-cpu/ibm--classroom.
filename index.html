@@ -87,3 +87,67 @@ async function editStudyGroup(id){let g;if(sb&&!demo){const {data,error}=await s
 
 init();
 </script></body></html>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBjHXg31ynTX_G1-BczC3OJE9Se9SvArOU",
+  authDomain: "ibm-classroom-63033.firebaseapp.com",
+  projectId: "ibm-classroom-63033",
+  storageBucket: "ibm-classroom-63033.firebasestorage.app",
+  messagingSenderId: "954589427242",
+  appId: "1:954589427242:web:05f56cd285fa9f2d15f553",
+  measurementId: "G-429MXCXK4F"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const googleProvider = new firebase.auth.GoogleAuthProvider();
+
+// Email registration
+async function registerWithEmail(email, password) {
+  const result = await auth.createUserWithEmailAndPassword(email, password);
+  await result.user.sendEmailVerification();
+  await auth.signOut();
+  return "Verification email sent. Check your inbox.";
+}
+
+// Email login
+async function loginWithEmail(email, password) {
+  const result = await auth.signInWithEmailAndPassword(email, password);
+
+  if (!result.user.emailVerified) {
+    await auth.signOut();
+    throw new Error("Please verify your email before logging in.");
+  }
+
+  return result.user;
+}
+
+// Google login and signup
+async function loginWithGoogle() {
+  const result = await auth.signInWithPopup(googleProvider);
+  return result.user;
+}
+
+// Logout
+async function logoutStudent() {
+  await auth.signOut();
+}
+
+// Make functions available to your website
+window.ibmClassroomAuth = {
+  registerWithEmail,
+  loginWithEmail,
+  loginWithGoogle,
+  logoutStudent
+};    
+
+console.log("IBM CLASSROOM Firebase connected!");
+</script>
+ 
